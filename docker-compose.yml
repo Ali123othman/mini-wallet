@@ -4,7 +4,7 @@ services:
   # ---------- Tier 1: presentation ----------
   frontend:
     build: ./frontend
-    image: ${DOCKERHUB_USER:-local}/wallet-frontend:1.0
+    image: ${DOCKERHUB_USER:-local}/wallet-frontend:${TAG:-latest}
     restart: unless-stopped
     ports:
       - "80:80"
@@ -16,7 +16,7 @@ services:
       context: ./services
       args:
         SERVICE: users
-    image: ${DOCKERHUB_USER:-local}/wallet-users:1.0
+    image: ${DOCKERHUB_USER:-local}/wallet-users:${TAG:-latest}
     restart: unless-stopped
     environment:
       DB_HOST: users-db
@@ -38,7 +38,7 @@ services:
       context: ./services
       args:
         SERVICE: wallet
-    image: ${DOCKERHUB_USER:-local}/wallet-wallet:1.0
+    image: ${DOCKERHUB_USER:-local}/wallet-wallet:${TAG:-latest}
     restart: unless-stopped
     environment:
       DB_HOST: wallet-db
@@ -62,7 +62,7 @@ services:
       context: ./services
       args:
         SERVICE: history
-    image: ${DOCKERHUB_USER:-local}/wallet-history:1.0
+    image: ${DOCKERHUB_USER:-local}/wallet-history:${TAG:-latest}
     restart: unless-stopped
     environment:
       DB_HOST: history-db
